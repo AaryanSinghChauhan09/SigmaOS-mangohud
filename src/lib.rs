@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-mangohud - Game Performance Overlay component
 // MangoHud-style real-time performance overlay for games,
-// inspired by Arch's mangohud package (MangoApp/Vulkan/OpenGL overlay).
+// SigmaOS-native component's mangohud package (MangoApp/Vulkan/OpenGL overlay).
 
 use std::collections::HashMap;
 use std::fmt;
