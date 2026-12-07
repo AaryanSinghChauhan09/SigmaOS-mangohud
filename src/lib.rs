@@ -623,3 +623,5 @@ mod tests {
         assert_eq!(hud.config().font_size, 18);
     }
 }
+
+pub mod collect;
