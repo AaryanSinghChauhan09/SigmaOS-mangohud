@@ -4,9 +4,7 @@
 // SigmaOS-native component's mangohud package (MangoApp/Vulkan/OpenGL overlay).
 
 use std::collections::HashMap;
-use std::fmt;
 use std::sync::Mutex;
-use std::time::{SystemTime, UNIX_EPOCH};
 
 // ============================================================================
 // PERFORMANCE METRICS
@@ -57,16 +55,24 @@ impl Metric {
     /// Average of recent values
     pub fn average(&self, n: usize) -> f64 {
         let count = n.min(self.history.len());
-        if count == 0 { return 0.0; }
+        if count == 0 {
+            return 0.0;
+        }
         let sum: f64 = self.history[self.history.len() - count..].iter().sum();
         sum / count as f64
     }
 
     /// Min/max of history
     pub fn range(&self) -> (f64, f64) {
-        if self.history.is_empty() { return (0.0, 0.0); }
+        if self.history.is_empty() {
+            return (0.0, 0.0);
+        }
         let min = self.history.iter().cloned().fold(f64::INFINITY, f64::min);
-        let max = self.history.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        let max = self
+            .history
+            .iter()
+            .cloned()
+            .fold(f64::NEG_INFINITY, f64::max);
         (min, max)
     }
 
@@ -111,7 +117,9 @@ impl Default for GpuMetrics {
 impl GpuMetrics {
     /// Memory usage percentage
     pub fn memory_percent(&self) -> f64 {
-        if self.memory_total_mb == 0.0 { return 0.0; }
+        if self.memory_total_mb == 0.0 {
+            return 0.0;
+        }
         self.memory_used_mb / self.memory_total_mb * 100.0
     }
 }
@@ -127,7 +135,12 @@ pub struct CpuMetrics {
 
 impl Default for CpuMetrics {
     fn default() -> Self {
-        Self { usage_percent: 0.0, frequency_mhz: 0.0, temperature_c: 0.0, power_w: 0.0 }
+        Self {
+            usage_percent: 0.0,
+            frequency_mhz: 0.0,
+            temperature_c: 0.0,
+            power_w: 0.0,
+        }
     }
 }
 
@@ -142,13 +155,20 @@ pub struct RamMetrics {
 
 impl Default for RamMetrics {
     fn default() -> Self {
-        Self { used_mb: 0.0, total_mb: 0.0, swap_used_mb: 0.0, swap_total_mb: 0.0 }
+        Self {
+            used_mb: 0.0,
+            total_mb: 0.0,
+            swap_used_mb: 0.0,
+            swap_total_mb: 0.0,
+        }
     }
 }
 
 impl RamMetrics {
     pub fn usage_percent(&self) -> f64 {
-        if self.total_mb == 0.0 { return 0.0; }
+        if self.total_mb == 0.0 {
+            return 0.0;
+        }
         self.used_mb / self.total_mb * 100.0
     }
 }
@@ -179,7 +199,9 @@ pub struct FrameMetrics {
 impl FrameMetrics {
     /// Calculate FPS from frametime
     pub fn fps_from_frametime(&self) -> f64 {
-        if self.frametime_ms == 0.0 { return 0.0; }
+        if self.frametime_ms == 0.0 {
+            return 0.0;
+        }
         1000.0 / self.frametime_ms
     }
 }
@@ -329,7 +351,10 @@ impl MangoHud {
 
     /// Register a metric
     pub fn register_metric(&self, metric: Metric) {
-        self.metrics.lock().unwrap().insert(metric.name.clone(), metric);
+        self.metrics
+            .lock()
+            .unwrap()
+            .insert(metric.name.clone(), metric);
     }
 
     /// Update a metric value
@@ -412,7 +437,9 @@ impl MangoHud {
         for metric in &config.metrics {
             let (label, value) = match metric {
                 DisplayMetric::Fps => (metric.label(), format!("{:.0}", frame.fps)),
-                DisplayMetric::Frametime => (metric.label(), format!("{:.1}ms", frame.frametime_ms)),
+                DisplayMetric::Frametime => {
+                    (metric.label(), format!("{:.1}ms", frame.frametime_ms))
+                }
                 DisplayMetric::Fps1Low => (metric.label(), format!("{:.0}", frame.fps_1_low)),
                 DisplayMetric::Fps01Low => (metric.label(), format!("{:.0}", frame.fps_01_low)),
                 DisplayMetric::CpuUsage => (metric.label(), format!("{:.0}%", cpu.usage_percent)),
@@ -422,10 +449,21 @@ impl MangoHud {
                 DisplayMetric::GpuTemp => (metric.label(), format!("{:.0}°C", gpu.temperature_c)),
                 DisplayMetric::GpuPower => (metric.label(), format!("{:.0}W", gpu.power_w)),
                 DisplayMetric::GpuClock => (metric.label(), format!("{:.0}MHz", gpu.clock_mhz)),
-                DisplayMetric::GpuMem => (metric.label(), format!("{:.0}/{:.0}MB", gpu.memory_used_mb, gpu.memory_total_mb)),
+                DisplayMetric::GpuMem => (
+                    metric.label(),
+                    format!("{:.0}/{:.0}MB", gpu.memory_used_mb, gpu.memory_total_mb),
+                ),
                 DisplayMetric::RamUsage => (metric.label(), format!("{:.0}%", ram.usage_percent())),
-                DisplayMetric::SwapUsage => (metric.label(), format!("{:.0}%", ram.swap_used_mb / ram.swap_total_mb.max(1.0) * 100.0)),
-                DisplayMetric::VramUsage => (metric.label(), format!("{:.0}%", gpu.memory_percent())),
+                DisplayMetric::SwapUsage => (
+                    metric.label(),
+                    format!(
+                        "{:.0}%",
+                        ram.swap_used_mb / ram.swap_total_mb.max(1.0) * 100.0
+                    ),
+                ),
+                DisplayMetric::VramUsage => {
+                    (metric.label(), format!("{:.0}%", gpu.memory_percent()))
+                }
                 DisplayMetric::NetworkRx => (metric.label(), "0 Mbps".to_string()),
                 DisplayMetric::NetworkTx => (metric.label(), "0 Mbps".to_string()),
             };
@@ -460,7 +498,9 @@ impl MangoHud {
 }
 
 impl Default for MangoHud {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 // ============================================================================
