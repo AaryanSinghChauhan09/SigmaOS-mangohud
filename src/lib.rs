@@ -359,34 +359,43 @@ impl MangoHud {
 
     /// Update a metric value
     pub fn update_metric(&self, name: &str, value: f64) {
-        if let Some(m) = self.metrics.lock().unwrap().get_mut(name) {
+        if let Some(m) = self
+            .metrics
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get_mut(name)
+        {
             m.update(value);
         }
     }
 
     /// Get a metric
     pub fn get_metric(&self, name: &str) -> Option<Metric> {
-        self.metrics.lock().unwrap().get(name).cloned()
+        self.metrics
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(name)
+            .cloned()
     }
 
     /// Update GPU metrics
     pub fn update_gpu(&self, metrics: GpuMetrics) {
-        *self.gpu.lock().unwrap() = metrics;
+        *self.gpu.lock().unwrap_or_else(|e| e.into_inner()) = metrics;
     }
 
     /// Update CPU metrics
     pub fn update_cpu(&self, metrics: CpuMetrics) {
-        *self.cpu.lock().unwrap() = metrics;
+        *self.cpu.lock().unwrap_or_else(|e| e.into_inner()) = metrics;
     }
 
     /// Update RAM metrics
     pub fn update_ram(&self, metrics: RamMetrics) {
-        *self.ram.lock().unwrap() = metrics;
+        *self.ram.lock().unwrap_or_else(|e| e.into_inner()) = metrics;
     }
 
     /// Update frame metrics
     pub fn update_frame(&self, frametime_ms: f64) {
-        let mut frame = self.frame.lock().unwrap();
+        let mut frame = self.frame.lock().unwrap_or_else(|e| e.into_inner());
         frame.frametime_ms = frametime_ms;
         frame.fps = frame.fps_from_frametime();
         frame.frame_count += 1;
@@ -394,44 +403,47 @@ impl MangoHud {
 
     /// Toggle overlay visibility
     pub fn toggle(&self) -> bool {
-        let mut visible = self.visible.lock().unwrap();
+        let mut visible = self.visible.lock().unwrap_or_else(|e| e.into_inner());
         *visible = !*visible;
-        *self.toggle_count.lock().unwrap() += 1;
+        *self.toggle_count.lock().unwrap_or_else(|e| e.into_inner()) += 1;
         *visible
     }
 
     /// Show overlay
     pub fn show(&self) {
-        *self.visible.lock().unwrap() = true;
+        *self.visible.lock().unwrap_or_else(|e| e.into_inner()) = true;
     }
 
     /// Hide overlay
     pub fn hide(&self) {
-        *self.visible.lock().unwrap() = false;
+        *self.visible.lock().unwrap_or_else(|e| e.into_inner()) = false;
     }
 
     /// Whether overlay is visible
     pub fn is_visible(&self) -> bool {
-        *self.visible.lock().unwrap()
+        *self.visible.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Get current config
     pub fn config(&self) -> OverlayConfig {
-        self.config.lock().unwrap().clone()
+        self.config
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone()
     }
 
     /// Update config
     pub fn set_config(&self, config: OverlayConfig) {
-        *self.config.lock().unwrap() = config;
+        *self.config.lock().unwrap_or_else(|e| e.into_inner()) = config;
     }
 
     /// Get all current metric values for display
     pub fn current_values(&self) -> Vec<(String, String)> {
-        let config = self.config.lock().unwrap();
-        let gpu = self.gpu.lock().unwrap();
-        let cpu = self.cpu.lock().unwrap();
-        let ram = self.ram.lock().unwrap();
-        let frame = self.frame.lock().unwrap();
+        let config = self.config.lock().unwrap_or_else(|e| e.into_inner());
+        let gpu = self.gpu.lock().unwrap_or_else(|e| e.into_inner());
+        let cpu = self.cpu.lock().unwrap_or_else(|e| e.into_inner());
+        let ram = self.ram.lock().unwrap_or_else(|e| e.into_inner());
+        let frame = self.frame.lock().unwrap_or_else(|e| e.into_inner());
 
         let mut values = Vec::new();
         for metric in &config.metrics {
@@ -484,16 +496,19 @@ impl MangoHud {
 
     /// Get toggle count (for hotkey tracking)
     pub fn toggle_count(&self) -> u64 {
-        *self.toggle_count.lock().unwrap()
+        *self.toggle_count.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Reset all metrics
     pub fn reset(&self) {
-        self.metrics.lock().unwrap().clear();
-        *self.gpu.lock().unwrap() = GpuMetrics::default();
-        *self.cpu.lock().unwrap() = CpuMetrics::default();
-        *self.ram.lock().unwrap() = RamMetrics::default();
-        *self.frame.lock().unwrap() = FrameMetrics::default();
+        self.metrics
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clear();
+        *self.gpu.lock().unwrap_or_else(|e| e.into_inner()) = GpuMetrics::default();
+        *self.cpu.lock().unwrap_or_else(|e| e.into_inner()) = CpuMetrics::default();
+        *self.ram.lock().unwrap_or_else(|e| e.into_inner()) = RamMetrics::default();
+        *self.frame.lock().unwrap_or_else(|e| e.into_inner()) = FrameMetrics::default();
     }
 }
 
