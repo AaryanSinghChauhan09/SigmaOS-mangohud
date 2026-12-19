@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 // SigmaOS-mangohud - Game Performance Overlay component
 // MangoHud-style real-time performance overlay for games,
 // SigmaOS-native component's mangohud package (MangoApp/Vulkan/OpenGL overlay).

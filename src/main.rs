@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 //! mangohud — real-time performance overlay data source for SigmaOS.
 //!
 //! Usage:
