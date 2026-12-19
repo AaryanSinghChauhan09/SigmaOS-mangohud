@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mangohud-maintenance
-description: Maintain SigmaOS-mangohud (system): SigmaOS SigmaOS-mangohud component
+description: "Maintain SigmaOS-mangohud (system): SigmaOS SigmaOS-mangohud component"
 ---
 
 # SigmaOS-mangohud Maintenance & Parity Skill
