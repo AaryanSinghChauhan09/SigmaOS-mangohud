@@ -7,7 +7,7 @@ description = "mangohud — real-time performance overlay data source for SigmaO
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["mangohud", "sigmaos-mangohud"]
 depends_on = []
 
 [maturity]
