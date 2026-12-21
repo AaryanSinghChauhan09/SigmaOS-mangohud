@@ -4,7 +4,7 @@ mangohud — real-time performance overlay data source for SigmaOS
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `mangohud`, `sigmaos-mangohud`
 - **Maturity:** Implemented
 - **Language:** rust
 
