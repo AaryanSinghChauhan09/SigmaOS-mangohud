@@ -1,6 +1,6 @@
 # SigmaOS-mangohud
 
-- **Description:** mangohud — real-time performance overlay data source for SigmaOS
+- **Description:** Real-time performance overlay data source for SigmaOS
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 3 source file(s), ~1150 non-empty LOC
 - **Tests:** `tests/` present

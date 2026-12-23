@@ -1,6 +1,6 @@
 # SigmaOS-mangohud Component Wiki
 
-mangohud — real-time performance overlay data source for SigmaOS
+Real-time performance overlay data source for SigmaOS
 
 ## Component contract
 

@@ -3,7 +3,7 @@ name = "SigmaOS-mangohud"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "mangohud — real-time performance overlay data source for SigmaOS"
+description = "Real-time performance overlay data source for SigmaOS"
 license = "GPL-3.0-or-later"
 upstream = []
 
