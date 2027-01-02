@@ -1,6 +1,7 @@
 ## SigmaOS-mangohud
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-mangohud — Development Plan
 - [mangohud_Wiki](mangohud_Wiki.md) — SigmaOS-mangohud Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-mangohud — Regression Matrix
 - [SIGMAOS-MANGOHUD_Wiki](SIGMAOS-MANGOHUD_Wiki.md) — SigmaOS-SigmaOS-mangohud Component Wiki
